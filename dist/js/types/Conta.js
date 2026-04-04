@@ -37,6 +37,7 @@ const Conta = {
         let labelAtualGrupoTransacao = "";
         for (let transacao of transacoesOrdenadas) {
             let labelGrupoTransacao = transacao.data.toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" });
+            // verifica se existe um grupo de transações de um mês/ano, se não existir é criado
             if (labelAtualGrupoTransacao != labelGrupoTransacao) {
                 labelAtualGrupoTransacao = labelGrupoTransacao;
                 gruposTransacoes.push({
@@ -44,7 +45,7 @@ const Conta = {
                     transacoes: []
                 });
             }
-            gruposTransacoes[gruposTransacoes.length - 1].transacoes.push(transacao);
+            gruposTransacoes.at(-1).transacoes.push(transacao);
         }
         return gruposTransacoes;
     },
